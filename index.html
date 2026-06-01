@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Jogo de Adivinhação</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <main class="container">
+
+    <header class="game-header">
+      <div class="header-icon" aria-hidden="true">🎯</div>
+      <h1>Jogo de <span>Adivinhação</span></h1>
+      <p class="instrucao">
+        Pensei em um número entre <strong>1</strong> e <strong>100</strong>.<br />
+        Você tem <strong>10 tentativas</strong> para descobrir qual é!
+      </p>
+    </header>
+
+    <section class="game-body">
+
+      <!-- Tentativas restantes -->
+      <div class="tentativas-wrap">
+        <div class="tentativas-coracao" id="coracoes" aria-label="Vidas restantes"></div>
+        <p id="tentativas-texto" class="tentativas-texto">10 tentativas restantes</p>
+      </div>
+
+      <!-- Input de palpite -->
+      <div class="input-wrap">
+        <input
+          type="number"
+          id="palpite"
+          min="1"
+          max="100"
+          placeholder="?"
+          aria-label="Digite seu palpite"
+          autocomplete="off"
+        />
+        <button id="btn-chutar" onclick="chutar()">Chutar</button>
+      </div>
+
+      <!-- Mensagem de dica / resultado -->
+      <p id="mensagem" class="mensagem" aria-live="polite">
+        Digite um número e clique em Chutar!
+      </p>
+
+      <!-- Termômetro visual -->
+      <div class="termometro-wrap" id="termometro-wrap" aria-hidden="true">
+        <span class="termometro-label">1</span>
+        <div class="termometro">
+          <div class="termometro-faixa" id="termometro-faixa"></div>
+          <div class="termometro-marcador" id="termometro-marcador"></div>
+        </div>
+        <span class="termometro-label">100</span>
+      </div>
+
+      <!-- Histórico de palpites -->
+      <div class="historico-wrap" id="historico-wrap">
+        <h2 class="historico-titulo">Seus palpites</h2>
+        <div class="historico" id="historico" aria-label="Histórico de palpites"></div>
+      </div>
+
+    </section>
+
+    <!-- Overlay de fim de jogo -->
+    <div class="overlay" id="overlay" aria-hidden="true">
+      <div class="overlay-card">
+        <div class="overlay-icon" id="overlay-icon"></div>
+        <h2 id="overlay-titulo"></h2>
+        <p id="overlay-subtitulo"></p>
+        <button class="btn-novo" onclick="novoJogo()">Jogar novamente</button>
+      </div>
+    </div>
+
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
